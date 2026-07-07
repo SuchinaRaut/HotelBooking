@@ -1,0 +1,36 @@
+@model List<HotelBooking.Models.Room>
+
+<h2>Availabe Rooms</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Add New Room</a>
+
+ <table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Room Number</th>
+            <th>Type</th>
+            <th>Price Per Night</th>
+            <th>Availablity</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var Room in Model)
+        {
+            <tr>
+                <td>@Room.RoomNum</td>
+                <td>@Room.Type</td>
+                <td>@Room.PricePerNight</td>
+                <td>@(Room.Availability ? "Yes" : "No")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@Room.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@Room.Id" class="btn btn-info btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@Room.Id" class="btn btn-info btn-sm">Delete</a>
+                     <a asp-controller="Bookings" asp-action="Create" asp-route-roomId="@Room.Id" class="btn btn-success btn-sm">Book Now</a>
+                </td>
+            </tr>
+
+
+        }
+ </tbody>
+</table>

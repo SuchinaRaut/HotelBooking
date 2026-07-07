@@ -1,0 +1,23 @@
+@model HotelBooking.Models.Room
+
+<h2>Room Details</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">Room Number</dt>
+    <dd class="col-sm-9">@Model.RoomNum</dd>
+
+    <dt class="col-sm-3">Type</dt>
+    <dd class="col-sm-9">@Model.Type</dd>
+
+    <dt class="col-sm-3">Price Per Night</dt>
+    <dd class="col-sm-9">@Model.PricePerNight</dd>
+
+    <dt class="col-sm-3">Description</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+
+    <dt class="col-sm-3">Available</dt>
+    <dd class="col-sm-9">@(Model.Availability ? "Yes" : "No")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

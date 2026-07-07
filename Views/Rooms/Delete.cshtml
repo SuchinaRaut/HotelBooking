@@ -1,0 +1,10 @@
+@model HotelBooking.Models.Room
+
+<h2>Delete Room</h2>
+<p>Are you sure you want to delete room <strong>@Model.RoomNum</strong>?</p>
+
+<form asp-action="PDelete" method="post">
+    <input asp-for="Id" type="hidden"/>
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

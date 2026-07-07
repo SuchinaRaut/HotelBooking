@@ -1,0 +1,31 @@
+@model HotelBooking.Models.Room
+
+<h2>Edit Room</h2>
+
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden"/>
+    <div class="mb-3">
+        <label asp-for="RoomNum" class="form-label"></label>
+        <input asp-for="RoomNum" class="form-control"/>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Type" class="form-label"></label>
+        <select asp-for="Type" class="form-control" asp-items="Html.GetEnumSelectList<HotelBooking.Models.RoomType>()"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PricePerNight" class="form-label"></label>
+        <input asp-for="PricePerNight" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <input asp-for="Description" class="form-control"/>
+    </div>
+   <div class="form-check">
+    <input asp-for="Availability" type="checkbox" class="form-check-input"/>
+    <label asp-for="Availability" class="form-check-label">Available</label>
+    </div>
+  <button type="submit" class="btn btn-success">Save Room</button>
+  <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
